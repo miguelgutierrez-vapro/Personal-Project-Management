@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VA Profile Program Management Hub</title>
+  <!-- Include Tabler Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/tabler-icons.min.css">
+  <style>
+    /* GitHub-like CSS variables */
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --color-background-primary: #ffffff;
+      --color-background-secondary: #f6f8fa;
+      --color-background-danger: #ffebee;
+      --color-background-warning: #fff3cd;
+      --color-background-success: #d4edda;
+      --color-background-info: #cfe2ff;
+      --color-border-tertiary: #d0d7de;
+      --color-border-secondary: #d8dee4;
+      --color-text-primary: #24292f;
+      --color-text-secondary: #57606a;
+      --color-text-tertiary: #848d97;
+      --color-text-danger: #d1242f;
+      --color-text-warning: #9e6a03;
+      --color-text-success: #1a7f0e;
+      --color-text-info: #0969da;
+      --border-radius-md: 6px;
+      --border-radius-lg: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--color-background-secondary);
+      padding: 2rem;
+    }
+
+    .hub {
+      padding: 1rem 0;
+      font-family: var(--font-sans);
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat {
+      background: var(--color-background-secondary);
+      border-radius: var(--border-radius-md);
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      line-height: 1.2;
+    }
+
+    .stat-lbl {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      margin-top: 2px;
+    }
+
+    .lanes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .lane {
+      background: var(--color-background-primary);
+      border: 0.5px solid var(--color-border-tertiary);
+      border-radius: var(--border-radius-lg);
+      padding: 1rem;
+    }
+
+    .lane-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .lane-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .lane-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+    }
+
+    .lane-count {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      margin-left: auto;
+    }
+
+    .item {
+      border: 0.5px solid var(--color-border-tertiary);
+      border-radius: var(--border-radius-md);
+      padding: 0.6rem 0.75rem;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .item:hover {
+      background: var(--color-background-secondary);
+    }
+
+    .item:last-child {
+      margin-bottom: 0;
+    }
+
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .item-text {
+      font-size: 13px;
+      color: var(--color-text-primary);
+      flex: 1;
+      line-height: 1.4;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-weight: 500;
+    }
+
+    .b-red {
+      background: var(--color-background-danger);
+      color: var(--color-text-danger);
+    }
+
+    .b-amber {
+      background: var(--color-background-warning);
+      color: var(--color-text-warning);
+    }
+
+    .b-green {
+      background: var(--color-background-success);
+      color: var(--color-text-success);
+    }
+
+    .b-blue {
+      background: var(--color-background-info);
+      color: var(--color-text-info);
+    }
+
+    .b-gray {
+      background: var(--color-background-secondary);
+      color: var(--color-text-secondary);
+    }
+
+    .item-meta {
+      font-size: 11px;
+      color: var(--color-text-tertiary);
+      margin-top: 3px;
+    }
+
+    .add-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 0.45rem;
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      border: 0.5px dashed var(--color-border-secondary);
+      border-radius: var(--border-radius-md);
+      background: none;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .add-btn:hover {
+      background: var(--color-background-secondary);
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter-btn {
+      font-size: 12px;
+      padding: 4px 10px;
+      border: 0.5px solid var(--color-border-secondary);
+      border-radius: 20px;
+      background: none;
+      cursor: pointer;
+      color: var(--color-text-secondary);
+    }
+
+    .filter-btn.active {
+      background: var(--color-background-info);
+      color: var(--color-text-info);
+      border-color: transparent;
+    }
+
+    .close-flag {
+      color: var(--color-text-warning);
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 1024px) {
+      .lanes {
+        grid-template-columns: 1fr;
+      }
+
+      .summary {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1 style="margin-bottom: 1rem; color: var(--color-text-primary);">VA Profile Program Management Hub</h1>
+  <div class="hub">
+    <div class="summary" id="summary"></div>
+    <div class="filter-bar">
+      <span style="font-size: 12px; color: var(--color-text-secondary);">Show:</span>
+      <button class="filter-btn active" onclick="setFilter('all', this)">All items</button>
+      <button class="filter-btn" onclick="setFilter('at-risk', this)">At risk</button>
+      <button class="filter-btn" onclick="setFilter('in-progress', this)">In progress</button>
+      <button class="filter-btn" onclick="setFilter('blocked', this)">Blocked</button>
+      <button class="filter-btn" onclick="setFilter('not-started', this)">Not started</button>
+    </div>
+    <div class="lanes" id="lanes"></div>
+  </div>
+
+  <script>
+    const lanes = [
+      {
+        id: 'uat',
+        label: 'UAT Lead — VA Profile',
+        color: '#E24B4A',
+        items: [
+          { text: 'Regression test suite — current release cycle', status: 'in-progress', due: 'Jun 27', age: 5 },
+          { text: 'Partner validation: VHA ES write/read verification', status: 'in-progress', due: 'Jun 27', age: 3 },
+          { text: 'Release readiness sign-off documentation', status: 'not-started', due: 'Jun 30', age: 0 },
+          { text: 'UAT defect log review & triage with dev team', status: 'at-risk', due: 'Jun 24', age: 8 },
+          { text: 'Post-release UAT lessons learned update', status: 'not-started', due: 'Jul 5', age: 0 },
+        ],
+      },
+      {
+        id: 'ba',
+        label: 'Business Analyst — VA Profile',
+        color: '#378ADD',
+        items: [
+          { text: 'BRD draft: emerging data domain onboarding', status: 'in-progress', due: 'Jul 3', age: 6 },
+          { text: 'User stories: MPI Toolkit integration update', status: 'not-started', due: 'Jul 10', age: 0 },
+          { text: 'Confluence: acceptance criteria cleanup for open epics', status: 'blocked', due: 'TBD', age: 12 },
+          { text: 'Stakeholder research: VAHC CRM data discrepancy', status: 'in-progress', due: 'Jun 26', age: 4 },
+          { text: 'Jira ticket grooming — sprint planning prep', status: 'not-started', due: 'Jun 25', age: 0 },
+        ],
+      },
+      {
+        id: 'genai',
+        label: 'Gen AI Initiative Lead — DSM',
+        color: '#1D9E75',
+        items: [
+          { text: 'AI tool adoption roadmap — account-level recommendation', status: 'in-progress', due: 'Jul 15', age: 9 },
+          { text: 'Process improvement: automate UAT regression reporting', status: 'not-started', due: 'TBD', age: 0 },
+          { text: 'Demo prep: Gen AI use case for leadership review', status: 'at-risk', due: 'Jul 8', age: 14 },
+          { text: 'Evaluate prompt engineering standards for BA outputs', status: 'not-started', due: 'TBD', age: 0 },
+        ],
+      },
+      {
+        id: 'company',
+        label: 'Company / Internal Work Items',
+        color: '#7F77DD',
+        items: [
+          { text: 'Timesheet submission — current pay period', status: 'not-started', due: 'Jun 20', age: 0 },
+          { text: 'Performance review self-assessment', status: 'in-progress', due: 'Jul 1', age: 7 },
+          { text: 'Required compliance training (annual)', status: 'at-risk', due: 'Jun 30', age: 11 },
+          { text: 'Update resume / internal profile', status: 'not-started', due: 'TBD', age: 0 },
+        ],
+      },
+    ];
+
+    const statusMap = {
+      'in-progress': { label: 'In progress', cls: 'b-blue' },
+      'at-risk': { label: 'At risk', cls: 'b-red' },
+      'blocked': { label: 'Blocked', cls: 'b-amber' },
+      'not-started': { label: 'Not started', cls: 'b-gray' },
+      'done': { label: 'Done', cls: 'b-green' },
+    };
+
+    let activeFilter = 'all';
+
+    function setFilter(f, btn) {
+      activeFilter = f;
+      document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    }
+
+    function render() {
+      const summary = document.getElementById('summary');
+      let total = 0, atRisk = 0, blocked = 0, inProg = 0;
+
+      lanes.forEach((l) =>
+        l.items.forEach((i) => {
+          total++;
+          if (i.status === 'at-risk') atRisk++;
+          if (i.status === 'blocked') blocked++;
+          if (i.status === 'in-progress') inProg++;
+        })
+      );
+
+      summary.innerHTML = `
+        <div class="stat"><div class="stat-num">${total}</div><div class="stat-lbl">Total open</div></div>
+        <div class="stat"><div class="stat-num" style="color: var(--color-text-info)">${inProg}</div><div class="stat-lbl">In progress</div></div>
+        <div class="stat"><div class="stat-num" style="color: var(--color-text-danger)">${atRisk}</div><div class="stat-lbl">At risk</div></div>
+        <div class="stat"><div class="stat-num" style="color: var(--color-text-warning)">${blocked}</div><div class="stat-lbl">Blocked</div></div>
+      `;
+
+      const lanesEl = document.getElementById('lanes');
+      lanesEl.innerHTML = '';
+
+      lanes.forEach((lane) => {
+        const filtered = activeFilter === 'all' ? lane.items : lane.items.filter((i) => i.status === activeFilter);
+        const div = document.createElement('div');
+        div.className = 'lane';
+        const cnt = filtered.length;
+
+        div.innerHTML = `<div class="lane-header"><div class="lane-dot" style="background: ${lane.color}"></div><span class="lane-title">${lane.label}</span><span class="lane-count">${cnt} item${cnt !== 1 ? 's' : ''}</span></div>`;
+
+        filtered.forEach((item) => {
+          const s = statusMap[item.status] || statusMap['not-started'];
+          const aging = item.age >= 10 ? `<div class="close-flag"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Open ${item.age} days — needs closure action</div>` : '';
+          const itemDiv = document.createElement('div');
+          itemDiv.className = 'item';
+          itemDiv.innerHTML = `<div class="item-top"><span class="item-text">${item.text}</span><span class="badge ${s.cls}">${s.label}</span></div><div class="item-meta">Due: ${item.due}</div>${aging}`;
+          itemDiv.onclick = () => alert(`Working on: "${item.text}"\nStatus: ${item.status}\nDue: ${item.due}\n\nHelp me define the next action and what done looks like.`);
+          div.appendChild(itemDiv);
+        });
+
+        if (filtered.length === 0) {
+          div.innerHTML += `<div style="font-size: 12px; color: var(--color-text-tertiary); text-align: center; padding: 0.75rem 0">No items match this filter</div>`;
+        }
+
+        const addBtn = document.createElement('button');
+        addBtn.className = 'add-btn';
+        addBtn.innerHTML = '<i class="ti ti-plus" aria-hidden="true"></i> Add item to this lane ↗';
+        addBtn.onclick = () => alert(`Add a new item to the "${lane.label}" lane.\n\nDefine it with:\n• Clear deliverable\n• Due date\n• Acceptance criteria`);
+        div.appendChild(addBtn);
+        lanesEl.appendChild(div);
+      });
+    }
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
